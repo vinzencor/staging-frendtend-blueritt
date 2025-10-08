@@ -11,9 +11,10 @@ import {
   formatPrice,
   type TikTokTrendingProduct,
   type TikTokProductTrends,
-  type SupplierInfo
+
 } from '@/api/tiktokTrends';
 
+import type { SupplierInfo } from '@/types/supplier';
 import { saveProducts, getCategory, createCategory } from '@/api/savedProducts';
 import TikTokProfitCalculatorModal from './TikTokProfitCalculatorModal';
 import TikTokSaveSearchModal from './TikTokSaveSearchModal';
@@ -690,7 +691,7 @@ const SuppliersTab: React.FC<SuppliersTabProps> = ({ suppliers, isLoading, analy
             <div className="space-y-4">
               {/* Certifications */}
               <div className="flex flex-wrap gap-2">
-                {supplier.certifications.slice(0, 3).map((cert, certIndex) => (
+                {supplier.certifications.slice(0, 3).map((cert: string, certIndex: number) => (
                   <span key={certIndex} className="text-xs bg-gray-100 text-gray-700 px-3 py-1.5 rounded-full border border-gray-200 font-medium">
                     {cert}
                   </span>

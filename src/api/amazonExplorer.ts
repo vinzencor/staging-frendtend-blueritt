@@ -4,6 +4,7 @@
  */
 
 import api from "./index";
+import type { SupplierInfo, SupplierDiscoveryResponse } from '@/types/supplier';
 
 // Types for Amazon Explorer API responses
 export interface AmazonProduct {
@@ -87,46 +88,7 @@ export interface ProductOffer {
   is_amazon_fulfilled?: boolean;
 }
 
-export interface SupplierInfo {
-  id: string;
-  name: string;
-  location: string;
-  verification_status: string;
-  verification_badge: string;
-  years_in_business: number;
-  main_products: string;
-  certifications: string[];
-  contact_method: string;
-  ai_match_score: number;
-  match_explanation: string;
-  moq: number;
-  lead_time: string;
-  estimated_price: string;
-  contact_url: string;
-  response_rate: string;
-  trade_assurance: boolean;
-  // Additional optional properties
-  price_per_unit?: string;
-  minimum_order?: number;
-}
-
-export interface SupplierDiscoveryResponse {
-  status: string;
-  analysis_time: number;
-  product_info: {
-    title: string;
-    category: string;
-    asin: string;
-    brand: string;
-    price: string;
-  };
-  suppliers: SupplierInfo[];
-  total_suppliers: number;
-  analysis_summary: {
-    criteria_analyzed: string[];
-    top_match_score: number;
-  };
-}
+// SupplierInfo and SupplierDiscoveryResponse interfaces are now imported from @/types/supplier
 
 // Amazon Best Sellers
 export const getAmazonExplorerBestSellers = async ({

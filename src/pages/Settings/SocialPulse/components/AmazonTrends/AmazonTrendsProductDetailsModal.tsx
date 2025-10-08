@@ -19,9 +19,10 @@ import {
   type ProductDetails,
   // type ProductReview,
   // type ProductOffer,
-  type SupplierInfo
+
 } from '@/api/amazonExplorer';
 
+import type { SupplierInfo } from '@/types/supplier';
 import ProfitCalculatorModal from './ProfitCalculatorModal';
 import SaveSearchModal from './SaveSearchModal';
 
@@ -625,7 +626,7 @@ const SuppliersTab: React.FC<SuppliersTabProps> = ({ suppliers, isLoading, analy
             <div className="space-y-4">
               {/* Certifications */}
               <div className="flex flex-wrap gap-2">
-                {supplier.certifications.slice(0, 3).map((cert, certIndex) => (
+                {supplier.certifications.slice(0, 3).map((cert: string, certIndex: number) => (
                   <span key={certIndex} className="text-xs bg-gray-100 text-gray-700 px-3 py-1.5 rounded-full border border-gray-200 font-medium">
                     {cert}
                   </span>

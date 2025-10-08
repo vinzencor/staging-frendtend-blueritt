@@ -4,7 +4,8 @@ import { X, Calculator, Save, DollarSign, Package } from 'lucide-react';
 import { toast } from 'react-toastify';
 
 import { saveProducts, getCategory, createCategory } from '@/api/savedProducts';
-import { type TikTokTrendingProduct, type SupplierInfo } from '@/api/tiktokTrends';
+import { type TikTokTrendingProduct } from '@/api/tiktokTrends';
+import type { SupplierInfo } from '@/types/supplier';
 
 interface TikTokProfitCalculatorModalProps {
   product: TikTokTrendingProduct;

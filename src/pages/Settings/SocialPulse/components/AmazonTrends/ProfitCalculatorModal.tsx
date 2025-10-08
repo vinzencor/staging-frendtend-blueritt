@@ -3,7 +3,7 @@ import { useMutation, useQuery } from '@tanstack/react-query';
 import { X, Calculator, DollarSign, Package, Truck, TrendingUp, TrendingDown, Save, Plus } from 'lucide-react';
 import { toast } from 'react-toastify';
 import { AmazonTrendingProduct } from '@/api/amazonTrends';
-import { SupplierInfo } from '@/api/amazonExplorer';
+import type { SupplierInfo } from '@/types/supplier';
 import { saveProducts, getCategory, createCategory } from '@/api/savedProducts';
 
 interface ProfitCalculatorModalProps {

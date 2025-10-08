@@ -4,6 +4,7 @@
  */
 
 import api from './index';
+import type { SupplierInfo, SupplierDiscoveryResponse } from '@/types/supplier';
 
 // TikTok Product Interfaces
 export interface TikTokTrendingProduct {
@@ -38,6 +39,7 @@ export interface TikTokSearchResponse {
     api_count: number;
     page: number;
     limit: number;
+    message?: string;
   };
   remaining_quota: number;
   query: string;
@@ -86,51 +88,17 @@ export interface TikTokTrendingResponse {
   data: {
     products: TikTokTrendingProduct[];
     total: number;
+    trending_count?: number;
+    api_count?: number;
+    page?: number;
+    limit?: number;
+    message?: string;
   };
   country: string;
   remaining_quota: number;
 }
 
-// Supplier interfaces (reuse from Amazon)
-export interface SupplierInfo {
-  id: string;
-  name: string;
-  location: string;
-  verification_status: string;
-  verification_badge: string;
-  years_in_business: number;
-  main_products: string;
-  certifications: string[];
-  contact_method: string;
-  ai_match_score: number;
-  match_explanation: string;
-  moq: number;
-  lead_time: string;
-  estimated_price: string;
-  contact_url: string;
-  response_rate: string;
-  trade_assurance: boolean;
-  // Additional optional properties
-  price_per_unit?: string;
-  minimum_order?: number;
-}
-
-export interface SupplierDiscoveryResponse {
-  status: string;
-  analysis_time: number;
-  product_info: {
-    title: string;
-    category: string;
-    id: string;
-    price: string;
-  };
-  suppliers: SupplierInfo[];
-  total_suppliers: number;
-  analysis_summary: {
-    criteria_analyzed: string[];
-    top_match_score: number;
-  };
-}
+// Supplier interfaces are now imported from @/types/supplier
 
 export interface TikTokProductDetails {
   id: string;
